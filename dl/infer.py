@@ -1,4 +1,7 @@
 """Load a trained LR-TBSN and denoise a whole cine (H, W, T) in [0, 1]."""
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import os
 import sys
 

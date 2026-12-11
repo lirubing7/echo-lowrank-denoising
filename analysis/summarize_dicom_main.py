@@ -3,8 +3,11 @@ screen-capture cine (ge_test_subject) and the two 276-frame iq_*.dcm acquisition
 Writes results/dicom/summary_main.csv and prints the paper numbers plus the
 slice-wise (apical 2D SVD) vs volumetric (3D+t SVD) comparison on the dicom4d files.
 
-    python summarize_dicom_main.py
+    python analysis/summarize_dicom_main.py
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import csv
 
 import numpy as np

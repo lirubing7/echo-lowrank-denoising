@@ -8,6 +8,9 @@ CAMUS (self-supervised, patient-level fold split):
 DICOM fine-tuning on the other long-axis slices of one volume:
     python dl/train.py --data dicom --root path/to/002A.dcm --init runs/camus_f0/model.pt --out runs/dicom
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import json
 import os

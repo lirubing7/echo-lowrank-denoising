@@ -9,10 +9,13 @@ Regions per frame (ED labels for the first half of the half sequence, ES labels 
     everything else                                                     -> hybrid (edge + motion)
 Region weights are Gaussian-softened so there are no seams.
 
-    python dl/region_oracle.py --root ..\\data\\CAMUS_public\\CAMUS_public\\database_nifti --fold 0 ^
+    python experiments/region_oracle.py --root ..\\data\\CAMUS_public\\CAMUS_public\\database_nifti --fold 0 ^
         --model runs/sim2real/sup/model.pt --out results/region_oracle
 Note: the same labels define the regions and the CNR / speckle / edge ROIs, so this is optimistic.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import os
 import sys

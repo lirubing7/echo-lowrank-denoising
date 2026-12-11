@@ -1,11 +1,14 @@
 """
 Step 0: how correlated is speckle between frames? Decides the neighbour offsets.
 
-    python dl/check_speckle_corr.py --camus <CAMUS>/database_nifti --dicom 002A.dcm
+    python experiments/check_speckle_corr.py --camus <CAMUS>/database_nifti --dicom 002A.dcm
 
 Prints the correlation of the low-rank residual (k=5) between frames t and t+lag.
 Use the smallest lag whose correlation is below ~0.2 as the inner offset (--offsets).
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import glob
 import os

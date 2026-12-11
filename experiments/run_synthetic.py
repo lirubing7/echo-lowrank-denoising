@@ -1,10 +1,13 @@
 """
 Experiment 1: synthetic phantom with known ground truth.
 
-    python run_synthetic.py --out results/synthetic
+    python experiments/run_synthetic.py --out results/synthetic
 
 Produces CSV of metrics vs rank (linear and log domain) and paper figures.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import csv
 import os

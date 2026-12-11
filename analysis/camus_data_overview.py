@@ -1,9 +1,12 @@
 """CAMUS dataset overview and representativeness of the subsets used in the paper.
 
-    python camus_data_overview.py
+    python analysis/camus_data_overview.py
 Writes results/camus_data/camus_overview.csv, downsampling_check.csv and
 fig_camus_overview.png, and prints all numbers. Read-only on the data folder.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import csv
 import glob
 import os

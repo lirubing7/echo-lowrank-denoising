@@ -1,6 +1,6 @@
 """Summaries of run_camus_v2.py output folders.
 
-    python summarize_phase2.py results/camus_sector [--groups quality,split] [--figs]
+    python analysis/summarize_phase2.py results/camus_sector [--groups quality,split] [--figs]
 Writes into the folder:
   summary_by_k.csv        mean / sd / median of every metric and of the per-patient relative change
                           vs the original (d_*: %), per mode, domain, k (and group)
@@ -8,6 +8,9 @@ Writes into the folder:
   auto_rule_metrics.csv   metrics at each rule's rank
   fig_metrics_vs_rank_<mode>.png, fig_tradeoff_<mode>.png (with --figs)
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import os
 

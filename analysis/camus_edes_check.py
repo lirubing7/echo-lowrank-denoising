@@ -3,9 +3,12 @@ on the CAMUS metrics. run_camus.evaluate assumes ED at frame 0 and ES at the las
 frame; for reversed patients we re-evaluate with the masks swapped and compare the
 100-patient means with results/camus (which is left untouched).
 
-    python camus_edes_check.py
+    python analysis/camus_edes_check.py
 Writes results/camus_data/metrics_per_patient_edes_fixed.csv and edes_impact.csv.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import csv
 import os
 

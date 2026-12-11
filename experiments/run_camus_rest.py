@@ -2,8 +2,11 @@
 dl/region_oracle.py in one pass, so every method is computed only once. One CSV per patient: a restart skips
 finished patients. At the end it merges with the existing fold-0 results into results/camus500_all.
 
-    python dl/run_camus_rest.py --root ..\\data\\CAMUS_public\\CAMUS_public\\database_nifti
+    python experiments/run_camus_rest.py --root ..\\data\\CAMUS_public\\CAMUS_public\\database_nifti
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse, csv, gc, os, sys, time, traceback
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))

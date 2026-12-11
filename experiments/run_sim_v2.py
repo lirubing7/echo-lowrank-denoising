@@ -5,6 +5,9 @@ Part B: sweep of speckle temporal correlation rho.
 Part C: full cycle vs half cycle (ED->ES, like CAMUS).
 Metrics are against the speckle-free reference.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import csv
 import os

@@ -1,10 +1,13 @@
 """Analysis / figures for experiment C (results/classic).
 
-    python classic_analyse.py
+    python analysis/classic_analyse.py
 Low-rank reference curve on CAMUS: results/camus500_4ch (sector-only SVD, linear domain, native resolution,
 same patients and the same metric code as the classical filters).
 Outputs: camus_summary.csv, camus_matched.csv, fig_camus_tradeoff.png, sim_summary.csv, fig_sim_tradeoff.png
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import os
 
 import matplotlib

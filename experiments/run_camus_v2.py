@@ -1,7 +1,7 @@
 """Phase-2 CAMUS rank sweep (experiments A and B).
 
-    python run_camus_v2.py --view 4CH --n 100 --scale 0.5 --modes full,sector --out results/camus_sector
-    python run_camus_v2.py --view 4CH --scale 1 --modes sector --out results/camus500_4ch   (all 500)
+    python experiments/run_camus_v2.py --view 4CH --n 100 --scale 0.5 --modes full,sector --out results/camus_sector
+    python experiments/run_camus_v2.py --view 4CH --scale 1 --modes sector --out results/camus500_4ch   (all 500)
 
 For each patient, SVD mode (full image / sector only) and domain (linear / log) it records the four
 automatic ranks and the metrics (camus_eval.Evaluator, physical-unit definitions) at the fixed ranks
@@ -9,6 +9,9 @@ and at every automatically selected rank. Rows are appended as patients finish (
 already in metrics_per_patient.csv are skipped).
 Output: metrics_per_patient.csv, auto_ranks.csv, patient_info.csv
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import csv
 import os

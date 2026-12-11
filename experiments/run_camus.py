@@ -1,12 +1,15 @@
 """
 Experiment 2: real echocardiography (CAMUS, no clean ground truth).
 
-    python run_camus.py --data /path/to/CAMUS/database_nifti --n 50 --out results/camus
+    python experiments/run_camus.py --data /path/to/CAMUS/database_nifti --n 50 --out results/camus
 
 All metrics are computed on the reconstruction, using the expert ED/ES
 segmentations as regions of interest. "Preservation" metrics compare the
 reconstruction with the original (unfiltered) sequence.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import csv
 import glob

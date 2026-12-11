@@ -11,10 +11,13 @@ truncated with SVD, and the result is mapped back to every frame:
 Controls: interpolation only (warp + unwarp, no truncation), registration
 quality (NCC to the reference before/after warping) and rank compactness.
 
-    python mc_lowrank.py                 # 100 patients + sensitivity on 20
-    python mc_lowrank.py --n 3 --no-sens # quick test
+    python experiments/mc_lowrank.py                 # 100 patients + sensitivity on 20
+    python experiments/mc_lowrank.py --n 3 --no-sens # quick test
 Outputs in results/camus_mc/.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import csv
 import glob

@@ -1,7 +1,10 @@
 """Print the key numbers from results/camus and results/dicom (used for the write-up).
 
-    python summarize_results.py
+    python analysis/summarize_results.py
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import csv
 import os
 from collections import Counter

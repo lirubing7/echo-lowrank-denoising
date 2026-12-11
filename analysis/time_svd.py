@@ -1,8 +1,11 @@
 """Wall-clock time of the denoiser alone (SVD + rank-k reconstruction, both domains)
 per 2D cine loop, on a few CAMUS patients and 3D-echo mid slices.
 
-    python time_svd.py
+    python analysis/time_svd.py
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import glob
 import os
 import time

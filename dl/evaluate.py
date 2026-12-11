@@ -7,6 +7,9 @@ Compare LR-TBSN with the low-rank baseline using the project's existing metrics.
 
 Writes metrics.csv (one row per method[, patient]), summary.csv (means) and figures.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import csv
 import os

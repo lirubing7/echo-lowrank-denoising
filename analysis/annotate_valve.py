@@ -1,7 +1,7 @@
 """
 Click the mitral valve on a few frames of a DICOM cine (about 10 minutes).
 
-    python dl/annotate_valve.py --dicom "<recording>.dcm"
+    python analysis/annotate_valve.py --dicom "<recording>.dcm"
 
 For each of the 8 frames shown (spread over one cardiac cycle), click in this order:
     1. septal (left in the image) mitral annulus point
@@ -12,6 +12,9 @@ Right-click removes the last point, Enter goes to the next frame.
 Saves results/annotations/<file>_valve.csv with columns frame, point, row, col (pixels of the
 apical cine as returned by lowrank.load_philips3d_dicom(mode="apical")).
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import csv
 import os

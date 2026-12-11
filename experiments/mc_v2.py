@@ -21,9 +21,12 @@ Pre-registered success criterion (fixed before running, see results/phase2_log.m
   Matched speckle reduction: per patient, the baseline metric is interpolated over k (1..10) at the MC
   result's relative change of the LOCAL speckle index (primary); myocardial SI matching is secondary.
 
-    python mc_v2.py tune --n 20      # parameter tuning on patients 1-20
-    python mc_v2.py run --n 100 --smooth S --tau T
+    python experiments/mc_v2.py tune --n 20      # parameter tuning on patients 1-20
+    python experiments/mc_v2.py run --n 100 --smooth S --tau T
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import csv
 import os

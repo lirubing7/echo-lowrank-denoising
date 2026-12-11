@@ -1,7 +1,7 @@
 """Experiment C: classical per-frame despeckling filters vs low-rank, at matched speckle reduction.
 
-    python classic_denoise.py camus --n 100 --out results/classic --workers 10
-    python classic_denoise.py sim --out results/classic
+    python experiments/classic_denoise.py camus --n 100 --out results/classic --workers 10
+    python experiments/classic_denoise.py sim --out results/classic
 
 Methods (each applied frame by frame to the displayed image in [0,1]; outside the sector set to 0):
   median  : scipy median filter, window 3 / 5 / 7 / 11 px (0.9 / 1.5 / 2.2 / 3.4 mm at 0.308 mm)
@@ -16,6 +16,9 @@ results/camus500_4ch (same patients, same metric code).
 Sim: calibrated sim_v2 phantom (rho 0.88, p_blood 0.2, DR 75, PSF 2.1 / 1.6->4.5 mm), T=40, reps 0-2 as in
 run_sim_v2, PSNR / SSIM / edge / motion / SI vs the speckle-free reference, plus low-rank k=1..10.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import csv
 import os

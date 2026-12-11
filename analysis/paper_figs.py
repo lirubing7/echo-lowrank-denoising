@@ -1,12 +1,15 @@
 """
 Figures and valve-region numbers for the ICIP paper, from the trained GPU model.
 
-    python dl/paper_figs.py --model runs/sim2real/sup/model.pt ^
+    python analysis/paper_figs.py --model runs/sim2real/sup/model.pt ^
         --dicom "<recording>.dcm" ^
         --camus ..\\data\\CAMUS_public\\CAMUS_public\\database_nifti --patient patient0006 ^
         --ann results/annotations/002A_valve.csv --out paper/figs
 Writes paper/figs/fig_compare.pdf (+.png) and paper/figs/valve_metrics.json.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse, csv, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))

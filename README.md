@@ -5,17 +5,19 @@ blurs fast motion such as the valves. We train a small residual U-Net, guided by
 **simulated** speckle calibrated to real data, apply it to real loops without fine-tuning, and fuse the
 result with the low-rank reconstruction (at edges) and the current frame (where motion is fast).
 
+Contents: [Results](#results) · [Method](#method) · [Repository layout](#repository-layout) · [Getting started](#getting-started) · [Reproducing the experiments](#reproducing-the-experiments) · [Data](#data)
+
 ## Results
 
 **Real 2D echo (CAMUS, apical four-chamber).** Left to right: original, low-rank (k=3), network, hybrid.
 
 ![CAMUS patient0006](media/demo_camus_patient0006.gif)
 
-![CAMUS patient0011](media/demo_camus_patient0011.gif)
-
-**Mitral valve enlarged** (yellow box). Left to right: original, low-rank (k=3), network, hybrid.
+**Mitral valve of the same loop, enlarged** (yellow box). Left to right: original, low-rank (k=3), network, hybrid.
 
 ![Mitral valve zoom, CAMUS patient0006](media/hybrid_valve_zoom_camus_patient0006.gif)
+
+![CAMUS patient0011](media/demo_camus_patient0011.gif)
 
 **Simulated loop with ground truth.** Left to right: simulated speckle, low-rank (k=3), network, ground truth.
 
@@ -54,47 +56,71 @@ included, back where things move fast.
 
 ![Pipeline](media/pipeline_hybrid.png)
 
-## Install
+## Repository layout
 
-```bash
-pip install -r requirements.txt
+```
+src/            shared library code
+  lowrank.py      SVD denoising, automatic rank selection, data loading, all metrics
+  speckle_sim.py  physically based speckle simulator (calibrated to CAMUS)
+  speckle_stats.py, camus_eval.py   speckle statistics and CAMUS evaluation helpers
+dl/             the network
+  model.py        residual U-Net (output = low-rank prior + learned correction)
+  data.py         low-rank prior, neighbouring-frame inputs, CAMUS / DICOM loading
+  train.py, infer.py, evaluate.py   training, inference, comparison with low-rank
+  postprocess.py  edge and motion fusion (the hybrid)
+  run_sim2real.py train on simulation and test on real data, in one command
+experiments/    one script per experiment, writes to results/
+analysis/       summaries, paper figures and the videos on this page (make_demo.py)
+media/          GIFs, MP4s and figures shown here
+results/        summary tables (CAMUS 500 patients, simulation)
 ```
 
-For a GPU, install `torch` with the command from [pytorch.org](https://pytorch.org) first.
+Run every script from the repository root, for example `python experiments/run_synthetic.py`.
+Each script adds `src/`, `dl/` and `experiments/` to the import path itself, so nothing needs installing
+apart from the requirements.
 
-## Usage
+## Getting started
 
 ```bash
-# low-rank only, on the built-in synthetic phantom (no data needed, seconds)
-python run_synthetic.py --out results/synthetic
+pip install -r requirements.txt     # for a GPU, install torch from pytorch.org first
 
-# train the network on simulated speckle (a GPU is recommended)
+# low-rank denoising of a synthetic phantom: no data needed, a few seconds
+python experiments/run_synthetic.py --out results/synthetic
+```
+
+Train the network on simulated speckle (about 30 minutes on a laptop GPU), then make the videos:
+
+```bash
 python dl/train.py --data synthetic --sim speckle_sim:simulate --phantom speckle_sim:phantom \
     --supervised --aug --k 2 --offsets=-2,-1,0,1,2 --out runs/sim2real/sup
-
-# make the videos above
-python make_demo.py --model runs/sim2real/sup/model.pt --sim
-python make_demo.py --model runs/sim2real/sup/model.pt --camus <CAMUS>/database_nifti --patients patient0006
-
-# low-rank experiment on CAMUS
-python run_camus.py --data <CAMUS>/database_nifti --n 50 --out results/camus
+python analysis/make_demo.py --model runs/sim2real/sup/model.pt --sim
+python analysis/make_demo.py --model runs/sim2real/sup/model.pt --camus <CAMUS>/database_nifti --patients patient0006
 ```
 
-Some analysis scripts find CAMUS through the `CAMUS_ROOT` environment variable (the folder that contains
-`database_nifti`). More options for the network are in [`dl/README.md`](dl/README.md) (Chinese).
+`make_demo.py --dicom loop.dcm` does the same for a Philips 3D echo export.
 
-## Code
+## Reproducing the experiments
 
-| File | What it does |
+`<CAMUS>` is the folder that contains `database_nifti`. Scripts without a `--data` option read it from
+the `CAMUS_ROOT` environment variable (default `../data/CAMUS_public/CAMUS_public`).
+
+| Step | Command |
 |---|---|
-| `lowrank.py` | SVD denoising, automatic rank selection, data loading, all metrics |
-| `speckle_sim.py`, `calib_sim_v2.py` | speckle simulator and its calibration to CAMUS |
-| `dl/model.py`, `dl/train.py`, `dl/infer.py` | the residual U-Net: definition, training, inference |
-| `dl/postprocess.py` | edge and motion fusion (the hybrid) |
-| `mc_lowrank.py`, `mc_v2.py` | motion-compensated low-rank |
-| `classic_denoise.py` | classical filters for comparison |
-| `run_*.py`, `camus_*.py`, `summarize_*.py` | experiments and analysis |
-| `make_demo.py` | the GIF and MP4 videos on this page |
+| Low-rank on simulation | `python experiments/run_sim_v2.py` |
+| Low-rank on CAMUS | `python experiments/run_camus.py --data <CAMUS>/database_nifti --n 50 --out results/camus` |
+| Low-rank, all 500 patients, rank sweep | `python experiments/run_camus_v2.py --view 4CH --scale 1 --modes sector --out results/camus500_4ch` |
+| Low-rank on 3D echo DICOM | `python experiments/run_dicom.py --data <dicom folder> --mode apical --out results/dicom` |
+| Motion-compensated low-rank | `python experiments/mc_v2.py tune --n 20`, then `run --n 100 --smooth S --tau T` |
+| Classical filters (median, SRAD, NLM, BM3D) | `python experiments/classic_denoise.py camus --n 100 --out results/classic` |
+| Simulator calibration (one parameter set) | `python experiments/calib_sim_v2.py measure A L0 L1 DR RHO PB` |
+| Network: train on simulation, test on real data | `python dl/run_sim2real.py --camus <CAMUS>/database_nifti --selfsup` |
+| Network and hybrid, all 500 CAMUS patients | `python experiments/run_camus_rest.py --root <CAMUS>/database_nifti` |
+| Network and hybrid, all 3D echo recordings | `python experiments/run_dicom_all.py --root <dicom folder>` |
+| Upper bound with expert labels | `python experiments/region_oracle.py --root <CAMUS>/database_nifti --model runs/sim2real/sup/model.pt` |
+
+Useful options of `dl/train.py`: `--k` rank of the low-rank prior, `--offsets` neighbouring frames used as
+input, `--supervised` clean targets (simulation only; without it training is self-supervised),
+`--no_prior` and `--direct` ablations, `--steps`, `--bs`, `--patch`.
 
 ## Data
 

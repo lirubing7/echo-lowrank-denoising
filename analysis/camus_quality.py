@@ -3,10 +3,13 @@
 Uses the main run (results/camus, patients 0001-0100) plus the extra Poor-quality
 patients in results/camus_quality/extra_poor_*.csv (results/camus is not modified).
 
-    python camus_quality.py
+    python analysis/camus_quality.py
 Writes results/camus_quality/summary_by_quality.csv, tests_by_quality.csv,
 autoranks_by_quality.csv and fig_quality.png, and prints the paper numbers.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import csv
 import os
 import re

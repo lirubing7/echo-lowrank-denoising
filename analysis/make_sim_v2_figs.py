@@ -1,12 +1,15 @@
 """Paper / slide figures for the calibrated speckle simulation (results/sim_v2).
 
-    python make_sim_v2_figs.py
+    python analysis/make_sim_v2_figs.py
 Writes to results/sim_v2/:
   fig_paper_example.png    reference / speckle / k=1,3,5,10 (linear) + M-mode row (rep 0 of run_sim_v2, T=40)
   fig_paper_coherence.png  (a) PSNR gain vs myocardial lag-1 correlation, (b) speckle-index change at k=3
   fig_paper_rank.png       PSNR / SSIM / edge / motion vs rank (linear and log), mean over the 3 reps
   fig_paper_calib.png      CAMUS crop vs simulated crop at the same display scale
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import glob
 import os
 

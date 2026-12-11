@@ -1,8 +1,8 @@
 """
 Experiment 3: our own echo DICOMs (Philips QLAB 3D+t exports and 2D cine loops).
 
-    python run_dicom.py --data /folder/with/dcm --mode apical --out results/dicom
-    python run_dicom.py --data /folder/with/dcm --mode volume --scale 0.5 --max-files 5 --out results/dicom4d
+    python experiments/run_dicom.py --data /folder/with/dcm --mode apical --out results/dicom
+    python experiments/run_dicom.py --data /folder/with/dcm --mode volume --scale 0.5 --max-files 5 --out results/dicom4d
 
 The folder is searched recursively and the format of every file is detected from its
 header (see lowrank.dicom_category):
@@ -17,6 +17,9 @@ temporal-profile and optical-flow correlation, relative residual.
 mode=volume does the SVD on the whole 3D+t volume (voxels x frames).
 Files are processed one at a time to keep memory low.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import csv
 import gc

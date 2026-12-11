@@ -12,8 +12,11 @@ on display gray 0-255 (sim gray [0,1] * 255), pixel 0.3 mm.
     temporal:          pixels inside the myocardium (cavity) mask in every frame
     local std:         11x11 windows inside the frame-0 myocardium
 
-    python calib_sim_v2.py measure A L0 L1 DR RHO PB [seeds...]       (prints + appends to calibration.csv)
+    python experiments/calib_sim_v2.py measure A L0 L1 DR RHO PB [seeds...]       (prints + appends to calibration.csv)
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import csv
 import os
 import sys

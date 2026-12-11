@@ -1,12 +1,15 @@
 """Side-by-side denoising videos for the README (GIF + MP4).
 
-    python make_demo.py --model runs/sim2real/sup/model.pt --sim
-    python make_demo.py --model runs/sim2real/sup/model.pt --camus <CAMUS>/database_nifti --patients patient0006
-    python make_demo.py --model runs/sim2real/sup/model.pt --dicom my_loop.dcm --name my_loop
+    python analysis/make_demo.py --model runs/sim2real/sup/model.pt --sim
+    python analysis/make_demo.py --model runs/sim2real/sup/model.pt --camus <CAMUS>/database_nifti --patients patient0006
+    python analysis/make_demo.py --model runs/sim2real/sup/model.pt --dicom my_loop.dcm --name my_loop
 
 Panels: original | low-rank (k=3) | network | hybrid (edge + motion fusion).
 CAMUS half sequences (ED -> ES) are played forwards and backwards so that the loop is smooth.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import os
 import subprocess

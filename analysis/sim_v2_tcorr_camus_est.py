@@ -2,6 +2,9 @@
 calibrated PSF/DR/p_blood) measured with the CAMUS estimator (speckle_stats.tcorr, lags 1-3, pixels that
 are myocardium / cavity in every frame), so the rho axis can be compared with CAMUS (myo lag-1 0.47).
 Also the calibrated rho=0.88 at T=40.  Output: results/sim_v2/rho_tcorr_camus_estimator.csv"""
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import csv
 import numpy as np
 import calib_sim_v2 as c

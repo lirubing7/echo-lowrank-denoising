@@ -1,8 +1,11 @@
 """Run the 002A evaluation (dl/evaluate.py, DICOM path) on every Philips 3D recording in a folder.
 One sub-folder per recording (metrics.csv + fig_compare.png); finished recordings are skipped on restart.
 
-    python dl/run_dicom_all.py --root "<dicom folder>" --out results/dicom_all
+    python experiments/run_dicom_all.py --root "<dicom folder>" --out results/dicom_all
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse, csv, gc, os, re, sys, time, traceback
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))

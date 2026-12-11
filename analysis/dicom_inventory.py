@@ -1,12 +1,15 @@
 """Header-only survey of a DICOM folder (recursive) -> CSV with a category per file.
 
-    python dicom_inventory.py --data "<dicom folder>" --out results/dicom_inventory.csv
+    python analysis/dicom_inventory.py --data "<dicom folder>" --out results/dicom_inventory.csv
 
 Categories: philips3d (has private tag (3001,1001) = number of slices -> 3D+t volume),
 cine2d (multi-frame 2D), still (single frame), phantom (file name cube/cylinder/heartModel),
 other (not an image DICOM / unreadable). `meta_repaired` = 1 when the file-meta group
 had been zeroed by anonymisation and the dataset was read from after it.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import argparse
 import csv
 import os

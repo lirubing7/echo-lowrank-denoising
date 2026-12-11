@@ -8,6 +8,9 @@ For every frame t of a cine (H, W, T) we build
 where L_t is the leave-one-out low-rank prior: the rank-k projection of y_t onto the
 spatial subspace spanned by all OTHER frames. Only k/(H*W) of y_t's noise leaks into L_t.
 """
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path[:0] = [_os.path.join(_ROOT, d) for d in ("src", "dl", "experiments")]
 import glob
 import importlib
 import os
