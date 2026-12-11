@@ -1,0 +1,32 @@
+# patient data and datasets: never commit
+*.dcm
+*.DCM
+*.nii
+*.nii.gz
+*.mhd
+*.raw
+*.xlsx
+data/
+CAMUS*/
+Datasets*/
+*.zip
+
+# model weights and training runs
+*.pt
+*.pth
+runs/
+
+# everything generated, except the small summaries listed here
+results/*
+!results/camus500/
+!results/simulation/
+
+# python / editor
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

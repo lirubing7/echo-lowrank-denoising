@@ -1,0 +1,6 @@
+comparison,cnr,si_myo,edge_endo,epi_wall,lv_profile_corr,flow_corr
+sim-supervised + hybrid (edge + motion) better than LR linear k=2,350/500,230/500,337/500,500/500,482/500,479/500
+sim-supervised + hybrid (edge + motion) better than LR linear k=3,421/500,232/500,77/500,464/500,435/500,484/500
+sim-supervised + hybrid (edge + motion) better than LR linear k=5,462/500,380/500,0/500,100/500,287/500,476/500
+sim-supervised + hybrid (edge + motion) better than sim-supervised,27/500,24/500,500/500,500/500,488/500,451/500
+sim-supervised + hybrid (edge + motion) better than region oracle (labels + valve band),227/500,206/500,261/500,493/500,477/500,367/500
