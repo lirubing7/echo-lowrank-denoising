@@ -52,7 +52,7 @@ included, back where things move fast.
 
 ## Method
 
-![Pipeline](media/pipeline.png)
+![Pipeline](media/pipeline_hybrid.png)
 
 ## Install
 
