@@ -13,6 +13,10 @@ result with the low-rank reconstruction (at edges) and the current frame (where 
 
 ![CAMUS patient0011](media/demo_camus_patient0011.gif)
 
+**Mitral valve enlarged** (yellow box). Left to right: original, low-rank (k=3), network, hybrid.
+
+![Mitral valve zoom, CAMUS patient0006](media/hybrid_valve_zoom_camus_patient0006.gif)
+
 **Simulated loop with ground truth.** Left to right: simulated speckle, low-rank (k=3), network, ground truth.
 
 ![Simulation](media/demo_simulation.gif)
